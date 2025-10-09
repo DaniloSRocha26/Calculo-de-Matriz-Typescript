@@ -1,9 +1,9 @@
 "use strict";
-function lerMatriz(prefix) {
-    const m11 = parseFloat(document.getElementById(`${prefix}11`).value) || 0;
-    const m12 = parseFloat(document.getElementById(`${prefix}12`).value) || 0;
-    const m21 = parseFloat(document.getElementById(`${prefix}21`).value) || 0;
-    const m22 = parseFloat(document.getElementById(`${prefix}22`).value) || 0;
+function lerMatriz(idBase) {
+    const m11 = parseFloat(document.getElementById(`${idBase}11`).value) || 0;
+    const m12 = parseFloat(document.getElementById(`${idBase}12`).value) || 0;
+    const m21 = parseFloat(document.getElementById(`${idBase}21`).value) || 0;
+    const m22 = parseFloat(document.getElementById(`${idBase}22`).value) || 0;
     return [
         [m11, m12],
         [m21, m22],

@@ -1,21 +1,21 @@
 type Matriz2x2 = [[number, number], [number, number]];
 
-function lerMatriz(prefix: string): Matriz2x2 {
+function lerMatriz(idBase: string): Matriz2x2 {
     const m11 =
         parseFloat(
-            (document.getElementById(`${prefix}11`) as HTMLInputElement).value
+            (document.getElementById(`${idBase}11`) as HTMLInputElement).value
         ) || 0;
     const m12 =
         parseFloat(
-            (document.getElementById(`${prefix}12`) as HTMLInputElement).value
+            (document.getElementById(`${idBase}12`) as HTMLInputElement).value
         ) || 0;
     const m21 =
         parseFloat(
-            (document.getElementById(`${prefix}21`) as HTMLInputElement).value
+            (document.getElementById(`${idBase}21`) as HTMLInputElement).value
         ) || 0;
     const m22 =
         parseFloat(
-            (document.getElementById(`${prefix}22`) as HTMLInputElement).value
+            (document.getElementById(`${idBase}22`) as HTMLInputElement).value
         ) || 0;
 
     return [
