@@ -1,23 +1,48 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const matrizA = [10, 20, 5, 15];
-const matrizB = [30, 40, 10, 20];
-function sumMatrices(matrizA, matrizB) {
-    const result = matrizA.map((valorA, index) => {
-        const valorB = matrizB[index] ?? 0;
-        return valorA + valorB;
-    });
-    return result;
+function lerMatriz(prefix) {
+    const m11 = parseFloat(document.getElementById(`${prefix}11`).value) || 0;
+    const m12 = parseFloat(document.getElementById(`${prefix}12`).value) || 0;
+    const m21 = parseFloat(document.getElementById(`${prefix}21`).value) || 0;
+    const m22 = parseFloat(document.getElementById(`${prefix}22`).value) || 0;
+    return [
+        [m11, m12],
+        [m21, m22],
+    ];
 }
-const resultadoSoma = sumMatrices(matrizA, matrizB);
-console.log(resultadoSoma);
-function subMatrices(matrizA, matrizB) {
-    const result = matrizA.map((valorA, index) => {
-        const valorB = matrizB[index] ?? 0;
-        return valorA - valorB;
-    });
-    return result;
+function exibirResultado(matriz) {
+    document.getElementById("C11").innerText =
+        matriz[0][0].toString();
+    document.getElementById("C12").innerText =
+        matriz[0][1].toString();
+    document.getElementById("C21").innerText =
+        matriz[1][0].toString();
+    document.getElementById("C22").innerText =
+        matriz[1][1].toString();
 }
-const resultadoSubtração = subMatrices(matrizA, matrizB);
-console.log(resultadoSubtração);
-//# sourceMappingURL=index.js.map
+function calcular(operacao) {
+    const A = lerMatriz("A");
+    const B = lerMatriz("B");
+    let C = [
+        [0, 0],
+        [0, 0],
+    ];
+    for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 2; j++) {
+            if (operacao === "adicao") {
+                C[i][j] = A[i][j] + B[i][j];
+            }
+            else if (operacao === "subtracao") {
+                C[i][j] = A[i][j] - B[i][j];
+            }
+            else if (operacao === "multiplicacao") {
+                let soma = 0;
+                for (let k = 0; k < 2; k++) {
+                    soma += A[i][k] * B[k][j];
+                }
+                C[i][j] = soma;
+            }
+        }
+    }
+    exibirResultado(C);
+}
+window.calcular = calcular;
